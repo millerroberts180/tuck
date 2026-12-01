@@ -181,9 +181,8 @@ struct DisplaysArt: View {
     }
 }
 
-/// The top of a screen without a notch: its menu bar, with Tuck as a bubble in the middle of it, its mark
-/// alone in the middle as the real one shows it, or as a drawn notch hanging from the edge, bare as an
-/// empty notch is.
+/// The top of a screen without a notch: its menu bar, with Tuck as a bare bubble in the middle of it, as
+/// the real one shows, or as a drawn notch hanging from the edge, bare as an empty notch is.
 struct NotchStyleArt: View {
     let drawsNotch: Bool
     let highlighted: Bool
@@ -206,20 +205,9 @@ struct NotchStyleArt: View {
                     .fill(ink)
                     .frame(width: 34, height: 13)
             } else {
-                // The mark is cut out of the bubble, so it reads in either appearance, selected or not.
+                // The bubble, bare as the real one is.
                 Capsule()
                     .fill(ink)
-                    .mask {
-                        Capsule()
-                            .overlay {
-                                LogoLine()
-                                    .stroke(style: StrokeStyle(lineWidth: TuckLogo.lineWidth(side: 7), lineCap: .round,
-                                                               lineJoin: .round))
-                                    .frame(width: 7, height: 7)
-                                    .blendMode(.destinationOut)
-                            }
-                            .compositingGroup()
-                    }
                     .frame(width: 30, height: 9)
                     .padding(.top, 1)
             }

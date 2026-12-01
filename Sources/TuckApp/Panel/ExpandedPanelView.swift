@@ -234,7 +234,7 @@ struct ExpandedPanelView: View {
 // MARK: - Band
 
 /// The fold's top line, level with the notch, so the fold grows wider before it grows taller. Around a
-/// notch the notch itself is the middle; on a display without one the mark sits there, as in the bubble.
+/// notch the notch itself is the middle; on a display without one the middle is left blank, as the bubble is.
 /// Shallow, it holds the Tuck button on the left and the lenses right beside the notch. Full, the lenses
 /// recede and it reads "Everything in Tuck", with search and fold on the right. A secondary click offers
 /// what acts on everything at once.
@@ -304,17 +304,8 @@ struct FoldBand: View {
             .accessibilityAddTraits(.isHeader)
     }
 
-    @ViewBuilder private var middle: some View {
-        if anchor.kind == .bubble {
-            LogoLine()
-                .stroke(model.isStreamEmpty ? Theme.faint : Theme.accent,
-                        style: StrokeStyle(lineWidth: TuckLogo.lineWidth(side: metrics.markSide), lineCap: .round, lineJoin: .round))
-                .frame(width: metrics.markSide, height: metrics.markSide)
-                .accessibilityHidden(true)
-        } else {
-            Color.clear
-        }
-    }
+    /// The middle is empty: the notch itself, or on a display without one the bubble's blank shape.
+    private var middle: some View { Color.clear }
 
     @ViewBuilder private var trailing: some View {
         if isFull {

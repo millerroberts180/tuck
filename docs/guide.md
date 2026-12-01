@@ -62,7 +62,7 @@ Tutorial…** opens the same window as "Tuck Tutorial", with only the practice.
 | Action | Result |
 | --- | --- |
 | Click it | Open the shallow fold, or close the fold. Empty, the fold is one line high and says "Drop into Tuck" |
-| Point at it | Nothing opens. A notch swells a little; in a bubble, the mark gives way to the Tuck button's arrow, in the same place. Moving away puts it back |
+| Point at it | Nothing opens. A notch swells a little; a bubble shows the Tuck button's arrow in its middle. Moving away puts it back |
 | Click a bubble's arrow (pointed at) | Tuck the window in front, as the Tuck Front Window shortcut does, without opening the fold. A click on the bubble's ends, either side of the arrow, opens the fold |
 | Two-finger swipe down | One depth deeper: closed to the shallow fold, shallow to full, and a bubble or drawn notch that was tucked away back to closed |
 | Two-finger swipe up | One depth back: full to shallow and shallow to closed. A closed bubble or drawn notch then tucks away completely; a closed hardware notch is already bare, so there it does nothing. A swipe that starts over the full fold's list, while it is long enough to scroll, scrolls it instead |
@@ -210,10 +210,8 @@ Keyboard shortcuts are off by default; see "Keyboard shortcuts" below.
   connected display. Closed, a notch is the bare notch, whatever Tuck holds: no mark, no count, no text
   and no control. A drawn notch (Settings › Notch, on a display without one) is drawn black where a
   notch would be and behaves the same way, except that it can be swiped away. Without a notch, the
-  bubble shows only Tuck's mark (the logo's round line), centred and faint, with a small Tuck blue card
-  in its dip while Tuck holds something, as the Dock's Trash shows it holds something. Pointed at,
-  nothing opens: a notch swells a little, and a bubble's mark gives way to the Tuck button's arrow, in
-  the same place. A click or a swipe down opens the fold. Swipes follow the fingers: the surface
+  bubble is a bare black shape with nothing on it, as a notch is. Pointed at, nothing opens: a notch
+  swells a little, and a bubble shows the Tuck button's arrow in its middle. A click or a swipe down opens the fold. Swipes follow the fingers: the surface
   stretches, or a bubble draws in or slides back out, then commits or springs back.
 - **The fold:** as wide as one row of its cards (540 pt for the three medium cards it starts with), so
   it grows wider before it grows taller, with its top line level with the notch. It is never narrower
@@ -256,9 +254,8 @@ Keyboard shortcuts are off by default; see "Keyboard shortcuts" below.
   file or stack can be compressed into a zip next to the originals (Downloads if that folder is
   read-only), held in Tuck. Tuck holds at most 200 items; a full Tuck takes what fits and says so.
 - **Deposits:** a drop on a closed notch draws into its middle as the band folds back. On a bubble it
-  draws into the mark, then the mark swells once; into an empty Tuck, the mark's card drops into its
-  dip instead. Tucked windows send a small card up into the notch, or a bubble's mark, or with the fold
-  open into their app's tile.
+  draws into the bubble's middle the same way. Tucked windows send a small card up into the notch, or
+  the middle of a bubble, or with the fold open into their app's tile.
 - **Optional, off by default:** modifier-drag move and resize; mouse-wheel smooth scrolling and
   wheel-only direction reversal (trackpad and Magic Mouse gestures, and scrolling with a modifier held,
   are never touched); global keyboard shortcuts; clipboard history of what is copied on this Mac (text,
@@ -322,13 +319,11 @@ window was, curving up into Tuck (on the window's own display). On the way it sh
 icon and title, and becomes a blue dot, passing over Tuck's surface so it is seen arriving. With the
 fold open, it comes down on the icon of its app's tile, which waits empty for it; it opens out
 across the tile and clears to show it. With the fold closed, it goes into the middle of the notch. On
-a bubble it lands in the dip of Tuck's mark and merges into it, and the mark swells once, or, in a
-Tuck that held nothing, the mark's card drops into the dip; a bubble or drawn notch that was swiped
+a bubble it lands in the bubble's middle and fades there; a bubble or drawn notch that was swiped
 away comes back first, so there is somewhere to land. The flight
 takes about a quarter second (under half a second with the tile), staggers a few windows at a time,
 uses no window pixels (so no Screen Recording permission), and lives in a short-lived click-through
-panel that is closed on landing. With Reduce Motion on there is no flight: the tile simply appears,
-or the mark's card fades in.
+panel that is closed on landing. With Reduce Motion on there is no flight: the tile simply appears.
 
 How the window itself goes away:
 
@@ -493,9 +488,9 @@ Turn on Settings → Keyboard → Use keyboard shortcuts to use these from any a
   combinations. Tuck never sees any other keystroke and needs no extra permission for the shortcuts
   themselves; tucking and restoring still need Accessibility. While shortcuts are off, none are
   registered. If macOS or another app already uses one, Settings says so.
-- **Feedback with the fold closed:** a tuck shows its card flying into the notch, or a bubble's mark;
+- **Feedback with the fold closed:** a tuck shows its card flying into the notch, or a bubble;
   a restore shows the window coming back. A shortcut that does nothing (no window in front, nothing
-  tucked, no permission) gives the notch, or a bubble's mark, a small shake, and the reason is on the
+  tucked, no permission) gives the notch, or a bubble, a small shake, and the reason is on the
   fold's status line for a few seconds.
 - **The menu-bar menu** lists the same three actions and shows their shortcuts while they are on.
 - **Keyboard layouts:** a shortcut is stored by key position and labelled from the layout in use when it

@@ -10,6 +10,22 @@ it the test Mac. An **Inspiration** note names an app whose behaviour gave Tuck 
 inspiration only: no code, assets or drawings were taken from any of these apps, and Tuck's version is
 written for Tuck.
 
+## 2026-11-30: The bubble is only the bubble
+
+- **Decision:**
+  - **On a display without a notch, the closed bubble shows no mark,** empty or holding: no faint line
+    and no card in its dip. It is a bare black shape, as a closed notch is. Pointed at, the Tuck button's
+    arrow still rises in its middle, and its ends still open the fold.
+  - **The open fold's top line leaves its middle blank** on such a display, where it used to draw the mark.
+  - **The mark stays as a hidden layer,** only as the point a drop compresses into and a tucked window's
+    card lands on, in the bubble's middle.
+  - **A refusal shakes the bubble itself,** with the arrow if it shows, since there is no mark to shake.
+  - **Settings › Notch** draws the bubble choice as a bare capsule to match.
+- **Why:** the owner asked for the Tuck logo to go from the notch on monitors. With it gone, Tuck reads
+  the same on every display: the shape alone, and the fold when asked for.
+- **Supersedes:** the bubble's lone mark ("2026-11-09: Light cards, badges on every kind with the app's
+  icon, the bubble's lone mark, and page pictures"), and the mark's card showing that Tuck holds something.
+
 ## 2026-11-24: The closed notch is only the notch
 
 - **Decision:**

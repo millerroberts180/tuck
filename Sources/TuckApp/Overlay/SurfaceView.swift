@@ -29,9 +29,9 @@ final class SurfaceView: NSView {
     /// there while the surface rests in the notch, and macOS sends clicks and scrolls on transparent
     /// pixels straight through to the menu bar, so Tuck could never be hovered, clicked or swiped back.
     private let notchHitLayer = CALayer()
-    /// A bubble shows Tuck's mark alone in its middle, the screen's top edge dipping round the notch:
-    /// faint, with a short card in the dip while Tuck holds something, as the Dock's Trash shows empty or
-    /// full, until the Tuck button takes its place. A notch shows nothing: closed, it is only the notch.
+    /// Tuck's mark, the screen's top edge dipping round the notch, kept as the point a bubble's deposits
+    /// and drops land on but never shown: closed, a bubble is only its black shape until the pointer brings
+    /// the Tuck button, and a notch is only the notch.
     private let markLayer = CALayer()
     /// The whole line, faint.
     private let markBaseLayer = CAShapeLayer()
@@ -693,10 +693,9 @@ final class SurfaceView: NSView {
         shapeLayer.opacity = shape
         let button = showsTuckButton
         let buttonInMarksPlace = buttonTakesMarksPlace
-        // A bubble always shows its mark, except while the Tuck button stands in its place: the mark
-        // shrinks a little as it fades, and the arrow rises in the middle where it was. A notch shows
-        // neither.
-        markLayer.opacity = !metrics.isNotch && !buttonInMarksPlace ? content : 0
+        // The mark never shows (a bubble on a display without a notch is only its shape); the Tuck
+        // button rises in its place while the pointer is over the bubble. A notch shows neither.
+        markLayer.opacity = 0
         tuckArrowLayer.opacity = button ? content : 0
         markLayer.transform = buttonInMarksPlace && !reduceMotion ? CATransform3DMakeScale(0.7, 0.7, 1) : CATransform3DIdentity
         if !reduceMotion {
@@ -743,7 +742,7 @@ final class SurfaceView: NSView {
         landingLayer.add(pulse, forKey: "pulse")
     }
 
-    /// A small sideways shake of a bubble's one symbol, or of the notch itself, when an action (a keyboard
+    /// A small sideways shake of a bubble, or of the notch itself, when an action (a keyboard
     /// shortcut, say) did nothing while the panel is closed. With the panel open, its status line says why
     /// instead.
     private func shakeIfNeeded() {
@@ -756,7 +755,8 @@ final class SurfaceView: NSView {
         shake.duration = 0.36
         shake.isAdditive = true
         guard metrics.isNotch else {
-            for layer in [markLayer, tuckArrowLayer] { layer.add(shake, forKey: "refuse") }
+            // A bubble shows no mark, so the bubble itself shakes, with the Tuck button if it shows.
+            for layer in [shapeLayer, tuckArrowLayer] { layer.add(shake, forKey: "refuse") }
             return
         }
         // A notch has nothing on it to shake, so its shape shakes, drawn for as long as it moves: black

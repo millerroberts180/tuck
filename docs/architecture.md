@@ -157,7 +157,7 @@ with quarter-circle shoulders where it meets the top edge. Closed, it is exactly
 nothing, whatever Tuck holds, so the hardware notch is all that shows. It is centred on the notch
 itself, which can sit half a point off the screen's centre. A drag pops a band out below it with a
 wing's room either side (`wingWidth`, the notch height plus 4 pt). Other displays get a soft bubble
-centred in the menu-bar strip, 72 pt wide, holding the mark alone, or, with Settings → Notch → Displays
+centred in the menu-bar strip, 72 pt wide and bare (Tuck's mark is kept as a hidden layer only as the point deposits land on), or, with Settings → Notch → Displays
 without a notch set to Notch, a drawn notch 180 pt wide and as tall as the menu bar (`isSimulated`):
 the same black surface, drawn at rest since nothing is behind it (`drawsNotch`), so only a tucked one
 leaves a near-invisible spot to point at or click. Only the displays chosen in Settings get a surface
@@ -190,10 +190,9 @@ damping 28) with a 1.16× swell of the mark over 0.2 s; under Reduce Motion it f
 
 Pointing never opens the fold; a click or a swipe down does. Hover gently grows the shape (8 pt wider, 2
 pt taller on a notch); around a hardware notch that is the one time the closed shape is drawn, a slight
-swell of the notch. A notch has nothing else to show. In a bubble the mark gives way to the Tuck button
-(`tuckArrowLayer`, an arrow up stroked in the logo's line and Tuck blue): the mark fades and shrinks to
-0.7 about its own centre as the arrow grows from 0.6 and rises in its place, nothing moving sideways;
-under Reduce Motion they only fade. The button's target is the arrow and 6 pt round it; the bubble's 20
+swell of the notch. A notch has nothing else to show. A bubble shows the Tuck button
+(`tuckArrowLayer`, an arrow up stroked in the logo's line and Tuck blue) in its middle, the arrow growing
+from 0.6 as it rises, nothing moving sideways; under Reduce Motion it only fades. The button's target is the arrow and 6 pt round it; the bubble's 20
 pt ends (`bubbleEndWidth`) still open the fold. The button shows while the pointer is over the closed
 bubble, with no prompt up. A press on the button presses it in (0.86, 0.12 s); letting go over it calls
 `TuckModel.tuckFrontWindow()`, the Tuck Front Window shortcut's path, without opening the fold; it tucks
@@ -201,12 +200,12 @@ the focused window, not every window of its app. The drop target's glyph is draw
 per symbol, size, colour and appearance and kept (`SurfaceView.glyphs`), since the closed content is
 recoloured at every model change; the cache is cleared when the appearance changes.
 
-What is deposited lands in a bubble's mark (`landDeposit`): an empty mark takes its card, otherwise the
-mark swells once (1.12× over 0.24 s). A drop on the closed surface first draws the drop words and glyph
+What is deposited lands in a bubble's middle, where the hidden mark sits (`landDeposit`); the swell
+there shows only on the Tuck button when it stands in that place. A drop on the closed surface first draws the drop words and glyph
 into the mark's place, shrinking, as the band folds back (`compressIntoMark`): a bubble's mark, or the
 middle of the notch, where the band stays drawn until it is home; under Reduce Motion they fade with the
 band and nothing swells. When an action did nothing while the fold is closed (a keyboard shortcut, say)
-a bubble's mark and arrow give a small sideways shake (0.36 s; not while tucked away or under Reduce
+a bubble's shape and arrow give a small sideways shake (0.36 s; not while tucked away or under Reduce
 Motion). A notch has nothing on it to shake, so its shape shakes, drawn for the 0.36 s it moves, and
 shows as black edges either side of the hardware notch. With the fold open, its status line says why
 instead.
